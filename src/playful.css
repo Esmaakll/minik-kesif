@@ -1,0 +1,32 @@
+.animal-figure{--animal-fill:var(--color-accent-decoration);display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;flex:none;border-radius:45% 55% 48% 52%;background:var(--color-surface-soft);box-shadow:0 5px 16px var(--shadow-soft);transform:rotate(-5deg)}
+.animal-figure svg{display:block;width:92%;height:92%;overflow:visible}
+.animal-figure.fox{--animal-fill:var(--color-accent-decoration);background:var(--color-surface-soft)}
+.animal-figure.bunny{--animal-fill:var(--color-accent-decoration);background:var(--color-surface-soft)}
+.animal-ears,.animal-head{fill:var(--animal-fill)}
+.animal-muzzle{fill:var(--color-peach-light)}
+.animal-eye,.animal-nose{fill:var(--color-text)}
+.home-animal{width:76px;height:76px;margin-right:7%;background:var(--color-surface-soft)}
+.activity-card-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.activity-card-top .animal-figure{width:43px;height:43px;box-shadow:none;background:var(--color-surface)}
+.feature-illustration .animal-figure{position:absolute;right:25px;bottom:16px;width:84px;height:84px;transform:rotate(7deg)}
+.selected-game-guide{padding:18px;border:1px solid var(--color-border-decorative);border-left:4px solid var(--color-border-decorative);border-radius:16px;background:var(--color-peach-light);display:grid;gap:10px}
+.guide-iletisim{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-hareket{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-merak{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-hayal{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-sosyal{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-muzik{border-left-color:var(--color-border-decorative);background:var(--color-surface-soft)}
+.guide-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.guide-title-row h2{font-size:17px;margin:8px 0 0}
+.guide-title-row .animal-figure{width:52px;height:52px}
+.guide-materials{font-size:12px;line-height:1.5;color:var(--color-text-muted);margin:0}
+.selected-game-guide h3{font-size:12px;margin:3px 0 -4px;color:var(--color-text)}
+.selected-game-guide ol,.guide-tips{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.selected-game-guide ol li{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.5;color:var(--color-text)}
+.selected-game-guide ol li span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--color-peach-light);font-size:10px;font-weight:800}
+.guide-tips{padding-left:17px;list-style:disc;color:var(--color-text-muted);font-size:11px;line-height:1.45}
+.guide-soft-note{margin:0;color:var(--color-text-muted);font-size:11px;line-height:1.5}
+.gentle-message{display:flex;align-items:flex-start;gap:8px;margin:-7px 0 0;padding:10px 12px;border-radius:12px;background:var(--color-peach-light);color:var(--color-text);font-size:12px;line-height:1.5}
+.gentle-message svg{flex:none;margin-top:1px;color:var(--color-text)}
+@media(max-width:600px){.home-animal{width:60px;height:60px;margin-right:2%}.activity-card-top .animal-figure{width:37px;height:37px}.selected-game-guide{padding:14px}.guide-title-row h2{font-size:15px}.feature-illustration .animal-figure{width:68px;height:68px;right:18px;bottom:15px}}
+.animal-mouth{stroke:var(--color-text)}

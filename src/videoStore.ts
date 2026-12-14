@@ -1,0 +1,8 @@
+const DB_NAME='minik-kesif-videos'
+const STORE_NAME='clips'
+function openVideoDb():Promise<IDBDatabase>{return new Promise((resolve,reject)=>{const request=indexedDB.open(DB_NAME,1);request.onupgradeneeded=()=>request.result.createObjectStore(STORE_NAME);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+function completeTransaction(transaction:IDBTransaction):Promise<void>{return new Promise((resolve,reject)=>{transaction.oncomplete=()=>resolve();transaction.onerror=()=>reject(transaction.error);transaction.onabort=()=>reject(transaction.error||new Error('Video işlemi iptal edildi'))})}
+export async function saveVideo(id:string,blob:Blob){const db=await openVideoDb();try{const transaction=db.transaction(STORE_NAME,'readwrite');transaction.objectStore(STORE_NAME).put(blob,id);await completeTransaction(transaction)}finally{db.close()}}
+export async function getVideo(id:string):Promise<Blob|null>{const db=await openVideoDb();try{return await new Promise<Blob|null>((resolve,reject)=>{const request=db.transaction(STORE_NAME,'readonly').objectStore(STORE_NAME).get(id);request.onsuccess=()=>resolve(request.result??null);request.onerror=()=>reject(request.error)})}finally{db.close()}}
+export async function deleteVideo(id:string){const db=await openVideoDb();try{const transaction=db.transaction(STORE_NAME,'readwrite');transaction.objectStore(STORE_NAME).delete(id);await completeTransaction(transaction)}finally{db.close()}}
+export async function clearVideos(){const db=await openVideoDb();try{const transaction=db.transaction(STORE_NAME,'readwrite');transaction.objectStore(STORE_NAME).clear();await completeTransaction(transaction)}finally{db.close()}}
