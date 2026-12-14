@@ -27,4 +27,8 @@ npm run dev
 - `src/logic.ts`: günün oyunu ve haftalık öneriler için basit kurallar
 - `vite.config.ts`: çevrimdışı kullanılabilen PWA ayarları
 
-Uygulama `/` yolu altında çalışacak şekilde tasarlanmıştır. Dağıtım sırasında SPA yönlendirmesi ve statik varlıkların sunulması gerekir.
+## Canlı önizleme
+
+GitHub Pages dağıtımı etkinleştirildiğinde uygulama şu adreste yayımlanır: <https://esmaakll.github.io/minik-kesif/>. `main` dalına gönderilen değişiklikler GitHub Actions ile derlenip yayımlanır. GitHub Pages'te derin bağlantıların çalışması için `404.html` geri dönüşü oluşturulur.
+
+Yerel geliştirmede uygulama `/` kökünde; GitHub Pages'te `/minik-kesif/` yolunda çalışır. Profil ve gözlem kayıtları ziyaretçinin kendi tarayıcısında tutulur.
